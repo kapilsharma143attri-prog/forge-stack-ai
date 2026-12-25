@@ -49,8 +49,7 @@
       <button class="btn btn-teal" onclick="sendQuick('Book Appointment')">Book Visit</button>
     </header>
 
-    <section class="hero" style="position:relative; overflow:hidden;">
-      <canvas id="clinic-3d" style="position:absolute; left:180px; top:-10px; width:360px; height:360px; pointer-events:none; opacity:0.5; z-index:0;"></canvas>
+    <section class="hero" style="position:relative; overflow:visible;">
       <div style="position:relative; z-index:1;">
         <span class="badge">★ 4.9/5 Patient Experience &bull; Open Mon–Sun</span>
         <h1>Confident Smiles &amp; Instant 24/7 Slot Booking.</h1>
@@ -58,6 +57,13 @@
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <button class="btn btn-teal" onclick="sendQuick('Check Tomorrow Slots')">Check Tomorrow&rsquo;s Slots</button>
           <a class="btn" style="background:#eef6f5; color:var(--dark); text-decoration:none;" href="#treatments">View Treatments</a>
+        </div>
+        <div style="margin-top:20px; display:flex; align-items:center; gap:16px; background:linear-gradient(135deg,#f0fdfa,#e6fffa); border:1px solid #b5ece4; border-radius:16px; padding:8px 18px 8px 8px; max-width:440px;">
+          <canvas id="clinic-3d" style="width:155px; height:140px; flex-shrink:0; display:block;"></canvas>
+          <div>
+            <strong style="font-size:14px; color:var(--teal); display:block;">Precision Care &bull; Optical Glass Aesthetic</strong>
+            <small style="color:var(--muted); font-size:12.5px;">Interactive 3D ceramic-pearl sculpture &mdash; move your mouse to inspect.</small>
+          </div>
         </div>
       </div>
 
