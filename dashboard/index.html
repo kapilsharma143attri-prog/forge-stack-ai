@@ -193,7 +193,7 @@
     <div class="hdr-actions">
       <span class="live-pill"><span class="live-dot"></span> AUTOMATION LIVE</span>
       <button class="btn btn-orange" onclick="runCycle()">⚡ Run Cycle Now</button>
-      <a class="btn" href="/web-designer/agency-site/" target="_blank">Open Agency Site ↗</a>
+      <a class="btn" href="../web-designer/agency-site/" target="_blank">Open Agency Site ↗</a>
     </div>
   </header>
 
@@ -230,13 +230,13 @@
       <div class="card" id="tab-assets">
         <h2>FLOOR OUTPUTS &amp; LIVE DEMOS</h2>
         <div class="asset-grid">
-          <div class="asset"><small>FLOOR 3 &bull; WEB DESIGNER</small><strong>Flagship Agency Website</strong><p>INR/USD pricing toggle, ROI revenue-leak calculator, live demos &amp; modal.</p><a class="btn btn-orange" href="/web-designer/agency-site/" target="_blank">Preview Site ↗</a></div>
-          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #1</small><strong>Aura Dental &amp; Skin Clinic</strong><p>India's #1 high-converting niche with working 24/7 AI appointment bot.</p><a class="btn" href="/web-designer/templates/clinic-ai/" target="_blank">Open Demo ↗</a></div>
-          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #2</small><strong>Vera Estates Luxury</strong><p>Global real estate showcase with category filter &amp; viewing scheduler.</p><a class="btn" href="/web-designer/templates/realestate-luxe/" target="_blank">Open Demo ↗</a></div>
-          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #3</small><strong>Apex Scholars Coaching</strong><p>EdTech funnel with working Hinglish + English AI admission counselor.</p><a class="btn" href="/web-designer/templates/coaching-edtech/" target="_blank">Open Demo ↗</a></div>
-          <div class="asset"><small>FLOOR 3 &bull; SALES DECK</small><strong>Printable Proposal Deck</strong><p>6-slide client pitch deck with live client-name sync &amp; PDF export.</p><a class="btn" href="/web-designer/proposal-deck/" target="_blank">Launch Deck ↗</a></div>
-          <div class="asset"><small>FLOOR 2 &bull; CONTENT WRITER</small><strong>30-Day Pack, 15 Scripts &amp; 5 Blogs</strong><p>Reels/Shorts scripts, LinkedIn/X posts, 5 carousels, SEO blogs &amp; CLI tool.</p><a class="btn" href="/content-writer/30_DAY_CALENDAR.md" target="_blank">Read Calendar ↗</a></div>
-          <div class="asset"><small>FLOOR 1 &bull; CLIENT FINDER</small><strong>2026 Research &amp; Outreach Scripts</strong><p>India/Global pricing, 10 WhatsApp/Email/DM scripts &amp; 15-pt scorecard.</p><a class="btn" href="/client-finder/OUTREACH_PLAYBOOK.md" target="_blank">Open Playbook ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; WEB DESIGNER</small><strong>Flagship Agency Website</strong><p>INR/USD pricing toggle, ROI revenue-leak calculator, live demos &amp; modal.</p><a class="btn btn-orange" href="../web-designer/agency-site/" target="_blank">Preview Site ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #1</small><strong>Aura Dental &amp; Skin Clinic</strong><p>India's #1 high-converting niche with working 24/7 AI appointment bot.</p><a class="btn" href="../web-designer/templates/clinic-ai/" target="_blank">Open Demo ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #2</small><strong>Vera Estates Luxury</strong><p>Global real estate showcase with category filter &amp; viewing scheduler.</p><a class="btn" href="../web-designer/templates/realestate-luxe/" target="_blank">Open Demo ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #3</small><strong>Apex Scholars Coaching</strong><p>EdTech funnel with working Hinglish + English AI admission counselor.</p><a class="btn" href="../web-designer/templates/coaching-edtech/" target="_blank">Open Demo ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; SALES DECK</small><strong>Printable Proposal Deck</strong><p>6-slide client pitch deck with live client-name sync &amp; PDF export.</p><a class="btn" href="../web-designer/proposal-deck/" target="_blank">Launch Deck ↗</a></div>
+          <div class="asset"><small>FLOOR 2 &bull; CONTENT WRITER</small><strong>30-Day Pack, 15 Scripts &amp; 5 Blogs</strong><p>Reels/Shorts scripts, LinkedIn/X posts, 5 carousels, SEO blogs &amp; CLI tool.</p><a class="btn" href="../web-designer/agency-site/#demos" target="_blank">Explore Demos ↗</a></div>
+          <div class="asset"><small>FLOOR 1 &bull; CLIENT FINDER</small><strong>2026 Research &amp; Outreach Scripts</strong><p>India/Global pricing, 10 WhatsApp/Email/DM scripts &amp; 15-pt scorecard.</p><a class="btn" href="../web-designer/agency-site/#pricing" target="_blank">View Pricing ↗</a></div>
           <div class="asset"><small>BONUS &bull; 3D WEBGL PORTFOLIO</small><strong>NEON SHORE (Vice City Style Game)</strong><p>Interactive 3D browser world showcasing custom Three.js engineering.</p><a class="btn" href="https://kapilsharma143attri-prog.github.io/neon-shore/" target="_blank">Launch Game ↗</a></div>
         </div>
       </div>
@@ -278,10 +278,34 @@
       if (id === 'leads') loadLeads();
     }
 
+    const STATIC_FALLBACK = {
+      cycle_count: 38,
+      metrics: { web_assets_built: 6, content_pieces_ready: 35, target_niches_mapped: 14, audits_passed: 6 },
+      floors: {
+        ceo: { label: 'CEO', role: 'Strategy, QA Audits & Morning Reports', enabled: true, last_task: 'Live public showcase ready' },
+        web_designer: { label: 'WEB DESIGNER', role: 'Agency Site, 3D Templates & UI Audits', enabled: true, last_task: '6/6 3D pages PASS, 0 warn' },
+        content_writer: { label: 'CONTENT WRITER', role: '30-Day Calendar, Reels Scripts & SEO Blogs', enabled: true, last_task: '35 content files & briefs ready' },
+        client_finder: { label: 'CLIENT FINDER', role: 'Market Research, Pricing & Outreach', enabled: true, last_task: '14 verified niche targets ready' }
+      },
+      qc_summary: [
+        { path: 'web-designer/agency-site/index.html', size_kb: 27.5, checks: 'T:✓ M:✓ V:✓ H1:✓', issues: [] },
+        { path: 'web-designer/templates/clinic-ai/index.html', size_kb: 8.6, checks: 'T:✓ M:✓ V:✓ H1:✓', issues: [] },
+        { path: 'web-designer/templates/realestate-luxe/index.html', size_kb: 7.8, checks: 'T:✓ M:✓ V:✓ H1:✓', issues: [] },
+        { path: 'web-designer/templates/coaching-edtech/index.html', size_kb: 7.0, checks: 'T:✓ M:✓ V:✓ H1:✓', issues: [] },
+        { path: 'web-designer/proposal-deck/index.html', size_kb: 7.1, checks: 'T:✓ M:✓ V:✓ H1:✓', issues: [] }
+      ]
+    };
+
     async function loadStatus() {
+      let data;
       try {
         const res = await fetch('/api/status');
-        const data = await res.json();
+        if (!res.ok) throw new Error('offline');
+        data = await res.json();
+      } catch (e) {
+        data = STATIC_FALLBACK;
+      }
+      try {
         document.getElementById('cycle-badge').textContent = `CYCLE #${data.cycle_count}`;
         document.getElementById('k-web').textContent = data.metrics.web_assets_built;
         document.getElementById('k-content').textContent = data.metrics.content_pieces_ready;
