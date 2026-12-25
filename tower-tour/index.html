@@ -3,164 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURELIA RESIDENCES — Interactive 3D Fly-Through Tower Tour</title>
-  <meta name="description" content="Interactive 3D architectural skyscraper tour: hover every floor for live specs, click to fly straight through the glass into furnished 360° luxury interiors." />
+  <title>AURELIA RESIDENCES — Interactive Photoreal Tower Experience</title>
+  <meta name="description" content="Hover every floor of Aurelia Residences for live specs & pricing. Click any floor to fly straight through the glass into photoreal luxury Dubai interiors." />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #dfb872;
-      --gold-dim: rgba(223, 184, 114, 0.36);
-      --glass: rgba(11, 13, 19, 0.72);
+      --gold: #e6c27a;
+      --gold-glow: rgba(230, 194, 122, 0.55);
+      --glass: rgba(9, 13, 22, 0.72);
       --text: #f7f4ee;
-      --muted: rgba(240, 234, 224, 0.7);
+      --muted: rgba(242, 236, 224, 0.74);
       --green: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #080b13; color: var(--text);
+      background: #060a14; color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
     }
-    #tour-canvas {
-      display: block; width: 100%; height: 100%; cursor: grab;
-    }
-    #tour-canvas:active { cursor: grabbing; }
 
-    /* Cinematic glass fly-through flash overlay */
-    #fly-fade {
-      position: fixed; inset: 0; pointer-events: none; z-index: 15;
-      background: radial-gradient(circle at center, rgba(255, 232, 188, 0.85), rgba(14, 18, 28, 0.95));
-      opacity: 0; transition: opacity 0.36s ease;
+    /* === FULL-BLEED PHOTOREAL STAGE (16:9 exact framing) === */
+    #stage {
+      position: fixed; inset: 0; overflow: hidden; background: #060a14;
+      perspective: 1400px;
+    }
+    .scene-layer {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene-layer.hidden-layer {
+      opacity: 0; pointer-events: none;
     }
 
-    /* Top Bar */
+    /* Wrapper maintains exact 16:9 photo coordinate box covering viewport */
+    #ext-camera {
+      position: relative;
+      width: max(100vw, 177.78vh);
+      height: max(56.25vw, 100vh);
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.14s ease-out;
+    }
+    #ext-camera.flying {
+      transition: transform 1.05s cubic-bezier(0.55, 0.04, 0.18, 1), filter 0.8s ease !important;
+      filter: brightness(1.35) saturate(1.15);
+    }
+    #ext-photo {
+      width: 100%; height: 100%; display: block; object-fit: cover; user-select: none;
+      pointer-events: none;
+    }
+    #floor-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .floor-poly {
+      fill: rgba(255, 206, 115, 0);
+      stroke: rgba(255, 214, 130, 0);
+      stroke-width: 1.4;
+      cursor: pointer;
+      transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+    }
+    .floor-poly:hover, .floor-poly.active-hover {
+      fill: rgba(255, 200, 95, 0.28);
+      stroke: rgba(255, 224, 148, 0.96);
+      filter: drop-shadow(0 0 12px rgba(255, 196, 86, 0.85));
+    }
+
+    /* Subtle dark atmospheric vignette so HUD pops effortlessly */
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 4;
+      background:
+        linear-gradient(180deg, rgba(6,10,20,0.68) 0%, transparent 20%, transparent 78%, rgba(6,10,20,0.72) 100%),
+        linear-gradient(90deg, rgba(6,10,20,0.52) 0%, transparent 26%, transparent 86%, rgba(6,10,20,0.28) 100%);
+    }
+
+    /* Glass fly-through bloom flash */
+    #fly-flash {
+      position: fixed; inset: 0; z-index: 18; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at center, rgba(255, 232, 186, 0.92), rgba(14, 22, 38, 0.96));
+      transition: opacity 0.34s ease;
+    }
+
+    /* === INTERIOR PHOTOREAL CINEMA (2.5D Ken-Burns + Mouse Parallax!) === */
+    #int-photo-wrap {
+      position: absolute; inset: -4%;
+      will-change: transform;
+      transition: transform 0.22s ease-out;
+    }
+    #int-photo {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+      transition: opacity 0.42s ease;
+    }
+    @keyframes kenBurns {
+      0%   { transform: scale(1.03) translate3d(-1.0%, 0.4%, 0); }
+      100% { transform: scale(1.11) translate3d(1.2%, -0.8%, 0); }
+    }
+
+    /* Subtle floating sunlight / bokeh shimmer overlay */
+    .ambient-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 3;
+      background: radial-gradient(circle at 68% 35%, rgba(255, 206, 130, 0.11), transparent 46%);
+      mix-blend-mode: screen;
+    }
+
+    /* === UI CHROME === */
     .topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-      padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      background: linear-gradient(180deg, rgba(8,11,19,0.78), transparent);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 25;
+      padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; gap: 14px;
       pointer-events: none;
     }
     .topbar > * { pointer-events: auto; }
-    .brand { display: flex; flex-direction: column; }
     .brand-name {
-      font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700;
+      font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700;
       letter-spacing: 0.2em; color: var(--gold); line-height: 1;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.7);
     }
-    .brand-sub { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-sub {
+      font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 4px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .pill-btn {
-      background: var(--glass); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.16); color: var(--text);
-      padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--glass); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.18); color: var(--text);
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
       cursor: pointer; text-decoration: none; transition: all .18s ease;
     }
     .pill-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .pill-btn.gold { background: var(--gold); color: #120e07; border-color: var(--gold); font-weight: 700; }
-    .pill-btn.gold:hover { background: #ebd096; color: #120e07; }
+    .pill-btn.gold { background: linear-gradient(135deg, #efd08d, #cca052); color: #140f06; border-color: transparent; font-weight: 700; }
+    .pill-btn.gold:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(230,194,122,0.42); color: #140f06; }
 
-    /* Hover Floor Tooltip (follows mouse!) */
-    #floor-tooltip {
-      position: fixed; z-index: 25; pointer-events: none;
-      background: rgba(10, 12, 18, 0.88); backdrop-filter: blur(16px);
-      border: 1px solid var(--gold); border-radius: 14px;
-      padding: 13px 16px; min-width: 230px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.6), 0 0 22px rgba(223,184,114,0.22);
-      transform: translate(18px, -50%);
-      display: none;
-    }
-    .tt-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .tt-code { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
-    .tt-status { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(52,211,153,0.16); color: var(--green); }
-    .tt-status.res { background: rgba(251,191,36,0.18); color: #fbbf24; }
-    .tt-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; line-height: 1.1; margin-bottom: 6px; }
-    .tt-specs { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
-    .tt-cta { font-size: 11px; color: var(--gold); font-weight: 600; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.1); }
-
-    /* Left Floor Selector Rail (Exterior Mode) */
+    /* Left Floor Selector Rail */
     #floor-rail {
-      position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 20;
-      display: flex; flex-direction: column; gap: 6px;
-      background: var(--glass); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 8px;
+      position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 24;
+      background: var(--glass); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 16px;
+      padding: 10px 8px; display: flex; flex-direction: column; gap: 5px;
       max-height: 70vh; overflow-y: auto;
     }
-    .rail-title { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 4px; }
+    .rail-title { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 3px; }
     .floor-chip {
-      background: transparent; border: 1px solid rgba(255,255,255,0.1); color: var(--text);
+      background: transparent; border: 1px solid rgba(255,255,255,0.08); color: var(--text);
       border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; min-width: 118px;
-      transition: all .15s;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 126px;
+      transition: all .16s ease;
     }
     .floor-chip span { font-size: 10px; color: var(--muted); }
     .floor-chip:hover, .floor-chip.hot {
-      background: rgba(223,184,114,0.2); border-color: var(--gold); color: var(--gold);
+      background: rgba(230, 194, 122, 0.22); border-color: var(--gold); color: var(--gold);
     }
+
+    /* Glassmorphic Hover Tooltip */
+    #floor-tooltip {
+      position: fixed; z-index: 30; pointer-events: none; display: none;
+      background: rgba(8, 12, 22, 0.88); backdrop-filter: blur(18px);
+      border: 1px solid var(--gold); border-radius: 14px;
+      padding: 13px 16px; min-width: 238px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65), 0 0 24px rgba(230,194,122,0.22);
+      transform: translate(20px, -50%);
+    }
+    .tt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .tt-code { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+    .tt-status { font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(52,211,153,0.16); color: var(--green); }
+    .tt-status.res { background: rgba(251,191,36,0.18); color: #fbbf24; }
+    .tt-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; line-height: 1.08; margin-bottom: 6px; }
+    .tt-specs { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .tt-cta { font-size: 11px; color: var(--gold); font-weight: 600; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,0.1); }
 
     /* Bottom Exterior Hint */
-    #exterior-hint {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20;
-      background: var(--glass); backdrop-filter: blur(12px);
-      border: 1px solid var(--gold-dim); border-radius: 999px;
-      padding: 9px 22px; font-size: 12.5px; color: var(--text);
-      display: flex; align-items: center; gap: 14px; white-space: nowrap;
-    }
-    #exterior-hint strong { color: var(--gold); }
-
-    /* Interior HUD Overlay */
-    #interior-hud {
-      display: none;
-    }
-    #interior-hud.active { display: block; }
-    .unit-badge {
-      position: fixed; left: 26px; top: 92px; z-index: 22;
+    #ext-hint {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 24;
       background: var(--glass); backdrop-filter: blur(14px);
-      border: 1px solid var(--gold-dim); border-radius: 14px; padding: 14px 18px; min-width: 240px;
+      border: 1px solid rgba(230,194,122,0.34); border-radius: 999px;
+      padding: 10px 24px; font-size: 12.5px; white-space: nowrap;
+      display: flex; align-items: center; gap: 14px;
     }
-    .unit-badge small { font-size: 10px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
-    .unit-badge h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.05; margin: 4px 0; }
-    .unit-badge p { font-size: 12px; color: var(--muted); }
+    #ext-hint strong { color: var(--gold); }
 
-    .room-dock {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 22;
-      background: var(--glass); backdrop-filter: blur(16px);
+    /* Interior Overlay */
+    #unit-card {
+      position: fixed; left: 28px; top: 92px; z-index: 24;
+      background: var(--glass); backdrop-filter: blur(18px);
+      border: 1px solid rgba(230,194,122,0.38); border-radius: 16px;
+      padding: 16px 20px; max-width: 290px;
+    }
+    #unit-card small { font-size: 10px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+    #unit-card h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.04; margin: 4px 0 6px; }
+    #unit-card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    #room-dock {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 24;
+      background: var(--glass); backdrop-filter: blur(18px);
       border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
-      padding: 6px; display: flex; gap: 6px; flex-wrap: nowrap; max-width: 94vw; overflow-x: auto;
+      padding: 6px; display: flex; gap: 6px; max-width: 94vw; overflow-x: auto;
     }
     .room-btn {
       background: transparent; border: none; color: var(--muted);
-      padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: all .18s;
+      padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all .18s ease;
     }
-    .room-btn:hover { color: var(--text); }
-    .room-btn.active { background: var(--gold); color: #120e07; font-weight: 700; }
+    .room-btn:hover { color: #fff; }
+    .room-btn.active { background: linear-gradient(135deg, #efd08d, #cca052); color: #140f06; font-weight: 700; }
 
-    /* Real Photoreal Photo Drawer on Sky Terrace */
-    #photo-modal {
-      position: fixed; inset: 0; z-index: 35; background: rgba(7,9,14,0.88); backdrop-filter: blur(12px);
-      display: none; place-items: center; padding: 24px;
-    }
-    #photo-modal.open { display: grid; }
-    .photo-box { max-width: 960px; width: 100%; background: #10131c; border: 1px solid var(--gold-dim); border-radius: 16px; overflow: hidden; }
-    .photo-box img { width: 100%; max-height: 68vh; object-fit: cover; display: block; }
-    .photo-cap { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-
-    /* Viewing Modal */
+    /* Booking Modal */
     #book-modal {
-      position: fixed; inset: 0; z-index: 40; background: rgba(7,9,14,0.8); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 40; background: rgba(6,10,20,0.82); backdrop-filter: blur(10px);
       display: none; place-items: center; padding: 20px;
     }
     #book-modal.open { display: grid; }
     .modal-card {
-      background: #12151e; border: 1px solid var(--gold); border-radius: 16px; padding: 26px; width: min(430px, 100%);
+      background: #101521; border: 1px solid var(--gold); border-radius: 18px; padding: 28px; width: min(430px, 100%);
     }
-    .modal-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold); margin-bottom: 4px; }
+    .modal-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold); }
     .modal-card input, .modal-card select {
-      width: 100%; padding: 11px 13px; margin-top: 10px; border-radius: 8px;
-      background: #0a0c12; border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 13.5px;
+      width: 100%; padding: 11px 13px; margin-top: 10px; border-radius: 9px;
+      background: #070a12; border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 13.5px;
     }
     .toast {
-      position: fixed; top: 82px; right: 26px; z-index: 50; display: none;
-      background: #0d2b22; border: 1px solid var(--green); color: #d8ffef; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      position: fixed; top: 82px; right: 28px; z-index: 50; display: none;
+      background: #0d2b22; border: 1px solid var(--green); color: #d8ffef;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
     }
     .hidden { display: none !important; }
 
@@ -168,31 +230,57 @@
       #floor-rail { left: 10px; top: auto; bottom: 72px; transform: none; flex-direction: row; max-width: calc(100vw - 20px); max-height: none; }
       .rail-title { display: none; }
       .floor-chip { min-width: auto; }
-      #exterior-hint { display: none; }
-      .unit-badge { left: 12px; top: 76px; min-width: 190px; padding: 10px 12px; }
-      .unit-badge h2 { font-size: 22px; }
+      #ext-hint { display: none; }
+      #unit-card { left: 12px; top: 76px; max-width: 240px; padding: 12px 14px; }
+      #unit-card h2 { font-size: 24px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="tour-canvas"></canvas>
-  <div id="fly-fade"></div>
+  <div id="stage">
+    <!-- EXTERIOR PHOTOREAL TOWER -->
+    <section id="exterior-layer" class="scene-layer">
+      <div id="ext-camera">
+        <img id="ext-photo" src="./img/exterior.jpg" alt="Aurelia Residences luxury cantilevered glass tower overlooking Dubai golf course lagoon at blue hour" />
+        <svg id="floor-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice"></svg>
+      </div>
+    </section>
 
-  <div class="topbar">
-    <div class="brand">
+    <!-- INTERIOR PHOTOREAL CINEMA (2.5D Ken Burns + Mouse Parallax!) -->
+    <section id="interior-layer" class="scene-layer hidden-layer">
+      <div id="int-photo-wrap">
+        <img id="int-photo" src="./img/living.jpg" alt="Luxury Dubai penthouse grand salon living room at blue hour" />
+      </div>
+    </section>
+  </div>
+
+  <div class="ambient-glow"></div>
+  <div class="vignette"></div>
+  <div id="fly-flash"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div>
       <div class="brand-name">AURELIA RESIDENCES</div>
-      <div class="brand-sub">Interactive 3D Architectural Experience &bull; Forge Stack AI</div>
+      <div class="brand-sub">Photoreal Interactive Tower Experience &bull; Forge Stack AI</div>
     </div>
     <div class="top-actions">
-      <button id="btn-back-tower" class="pill-btn hidden" onclick="window.__TOUR__.exitToTower()">&larr; Back to Tower</button>
-      <button id="btn-mood" class="pill-btn" onclick="window.__TOUR__.cycleLighting()">Twilight</button>
-      <button id="btn-photo-view" class="pill-btn hidden" onclick="openPhoto()">Photoreal Terrace View</button>
+      <button id="btn-back" class="pill-btn hidden" onclick="exitToTower()">&larr; Back to Tower</button>
       <button class="pill-btn gold" onclick="openBooking()">Book Private Viewing</button>
       <a class="pill-btn" href="../web-designer/agency-site/">Agency Home</a>
     </div>
+  </header>
+
+  <!-- Exterior Controls -->
+  <aside id="floor-rail"><div class="rail-title">Select Floor</div></aside>
+  <div id="ext-hint">
+    <span><strong>Hover</strong> any balcony floor</span>
+    <span>&bull;</span>
+    <span><strong>Click</strong> (try <strong>11B</strong>) to fly inside</span>
+    <span>&bull;</span>
+    <span><strong>Move mouse</strong> for cinema parallax</span>
   </div>
 
-  <!-- Floor Hover Tooltip -->
   <div id="floor-tooltip">
     <div class="tt-top">
       <span class="tt-code" id="tt-code">11B</span>
@@ -206,99 +294,256 @@
     <div class="tt-cta">Click floor to fly through the glass &rarr;</div>
   </div>
 
-  <!-- Quick Floor Selector Rail -->
-  <aside id="floor-rail">
-    <div class="rail-title">Select Floor</div>
-  </aside>
-
-  <div id="exterior-hint">
-    <span><strong>Hover</strong> any floor to inspect</span>
-    <span>&bull;</span>
-    <span><strong>Click</strong> floor (try <strong>11B</strong>) to fly inside</span>
-    <span>&bull;</span>
-    <span><strong>Drag</strong> to orbit 360&deg;</span>
+  <!-- Interior Controls -->
+  <div id="unit-card" class="hidden">
+    <small id="u-code">FLOOR 11B &bull; SIGNATURE RESIDENCE</small>
+    <h2 id="u-name">The Sky Diwan</h2>
+    <p id="u-desc">Curved cream bouclé living salon, double brass ring chandelier &amp; panoramic Dubai Marina views at blue hour.</p>
   </div>
 
-  <!-- Interior Mode Controls -->
-  <div id="interior-hud">
-    <div class="unit-badge">
-      <small id="in-code">FLOOR 11B &bull; SIGNATURE RESIDENCE</small>
-      <h2 id="in-name">The Sky Diwan</h2>
-      <p id="in-specs">4,820 sq ft &bull; 4 Bed &bull; $3.4M &bull; Drag to look 360&deg;</p>
-    </div>
-
-    <div class="room-dock">
-      <button class="room-btn active" data-room="living" onclick="window.__TOUR__.setRoom('living', this)">Living Room</button>
-      <button class="room-btn" data-room="kitchen" onclick="window.__TOUR__.setRoom('kitchen', this)">Chef Kitchen</button>
-      <button class="room-btn" data-room="master" onclick="window.__TOUR__.setRoom('master', this)">Master Suite</button>
-      <button class="room-btn" data-room="terrace" onclick="window.__TOUR__.setRoom('terrace', this)">Sky Terrace</button>
-    </div>
-  </div>
-
-  <!-- Photoreal Terrace Photo Comparison Modal -->
-  <div id="photo-modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="photo-box">
-      <img id="photo-img" src="../web-designer/templates/realestate-luxe/img/penthouse.jpg" alt="Photoreal sky penthouse terrace overlooking marina skyline" />
-      <div class="photo-cap">
-        <div>
-          <strong style="color:var(--gold); display:block;">Concept Visualization &bull; Sky Terrace Twilight</strong>
-          <small style="color:var(--muted);">Real-time 3D geometry paired with magazine-grade architectural renders.</small>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="pill-btn" onclick="swapPhoto()">Switch Angle</button>
-          <button class="pill-btn gold" onclick="document.getElementById('photo-modal').classList.remove('open')">Back to 3D</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <nav id="room-dock" class="hidden">
+    <button class="room-btn active" data-room="living" onclick="setRoom('living', this)">Grand Salon</button>
+    <button class="room-btn" data-room="terrace" onclick="setRoom('terrace', this)">Sky Terrace</button>
+    <button class="room-btn" data-room="waterfront" onclick="setRoom('waterfront', this)">Marina Villa</button>
+    <button class="room-btn" onclick="exitToTower()">Tower Exterior</button>
+  </nav>
 
   <!-- Booking Modal -->
   <div id="book-modal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-card">
       <h3>Private Viewing</h3>
-      <p id="book-unit-lbl" style="font-size:13px; color:var(--muted);">Residence: 11B — The Sky Diwan</p>
-      <form onsubmit="submitBooking(event)">
+      <p id="book-sub" style="font-size:13px; color:var(--muted); margin-top:4px;"></p>
+      <form onsubmit="submitBook(event)">
         <input required placeholder="Full Name" />
         <input required placeholder="WhatsApp Number or Email" />
         <select>
           <option>In-Person Private Tour</option>
           <option>Live Video Walkthrough</option>
-          <option>Request Floorplan &amp; Payment Schedule</option>
+          <option>Receive Floorplan &amp; Payment Plan</option>
         </select>
         <input type="date" required />
         <div style="display:flex; gap:10px; margin-top:16px;">
-          <button type="submit" class="pill-btn gold" style="flex:1; padding:11px;">Confirm Tour Request</button>
+          <button type="submit" class="pill-btn gold" style="flex:1; padding:11px;">Request Slot</button>
           <button type="button" class="pill-btn" onclick="document.getElementById('book-modal').classList.remove('open')">Cancel</button>
         </div>
       </form>
     </div>
   </div>
-  <div class="toast" id="toast">Demo tour request saved! Instant WhatsApp confirmation triggers in production.</div>
+  <div class="toast" id="toast">Demo inquiry saved! Instant WhatsApp confirmation fires in production.</div>
 
   <script>
-    let photoIdx = 0;
-    const photos = [
-      '../web-designer/templates/realestate-luxe/img/penthouse.jpg',
-      '../web-designer/templates/realestate-luxe/img/waterfront.jpg'
+    // Calibrated exact balcony coordinates on img/exterior.jpg (1344x756 -> viewBox 1000x562)
+    const FLOORS = [
+      { code: 'PH-1', name: 'Crown Sky Villa',    size: '7,450 sq ft', beds: '5 BR', price: '$6.8M',  status: 'AVAILABLE', startRoom: 'terrace',    t0: -0.02, t1: 0.08, customTop: [[188,108],[248,66],[540,128],[540,152],[248,108],[188,142]] },
+      { code: '12A',  name: 'The Horizon Loft',   size: '5,200 sq ft', beds: '4 BR', price: '$4.2M',  status: 'AVAILABLE', startRoom: 'living',     idx: 0 },
+      { code: '11B',  name: 'The Sky Diwan',      size: '4,820 sq ft', beds: '4 BR', price: '$3.4M',  status: 'AVAILABLE', startRoom: 'living',     idx: 1 },
+      { code: '10A',  name: 'Marina Sanctuary',   size: '4,100 sq ft', beds: '3 BR', price: '$2.9M',  status: 'RESERVED',  startRoom: 'terrace',    idx: 2 },
+      { code: '09B',  name: 'Amber Suite',        size: '3,650 sq ft', beds: '3 BR', price: '$2.55M', status: 'AVAILABLE', startRoom: 'living',     idx: 3 },
+      { code: '08A',  name: 'Palm Pavilion',      size: '3,980 sq ft', beds: '3 BR', price: '$2.75M', status: 'AVAILABLE', startRoom: 'terrace',    idx: 4 },
+      { code: '07B',  name: 'Twilight Duplex',    size: '4,400 sq ft', beds: '4 BR', price: '$3.1M',  status: 'AVAILABLE', startRoom: 'living',     idx: 5 },
+      { code: '06A',  name: 'Fairway Residence',  size: '3,280 sq ft', beds: '3 BR', price: '$2.2M',  status: 'RESERVED',  startRoom: 'waterfront', idx: 6 },
+      { code: '05B',  name: 'Lagoon Terrace',     size: '3,120 sq ft', beds: '2 BR', price: '$1.95M', status: 'AVAILABLE', startRoom: 'terrace',    idx: 7 },
+      { code: '04A',  name: 'Garden Veranda',     size: '2,960 sq ft', beds: '2 BR', price: '$1.82M', status: 'AVAILABLE', startRoom: 'waterfront', idx: 8 },
+      { code: '03B',  name: 'Podium Residence',   size: '2,740 sq ft', beds: '2 BR', price: '$1.65M', status: 'AVAILABLE', startRoom: 'waterfront', idx: 9 },
     ];
-    function openPhoto() { document.getElementById('photo-modal').classList.add('open'); }
-    function swapPhoto() {
-      photoIdx = (photoIdx + 1) % photos.length;
-      document.getElementById('photo-img').src = photos[photoIdx];
+
+    const ROOMS = {
+      living: {
+        img: './img/living.jpg',
+        title: 'Grand Salon Living',
+        desc: 'Curved cream bouclé sectional, double brass ring chandelier, fluted oak wall & panoramic Dubai Marina skyline.'
+      },
+      terrace: {
+        img: './img/terrace.jpg',
+        title: 'Sky Terrace & Infinity Pool',
+        desc: 'Glass-edged plunge pool, travertine marble deck, warm architectural cove lighting overlooking the twilight skyline.'
+      },
+      waterfront: {
+        img: './img/waterfront.jpg',
+        title: 'Marina Waterfront Villa',
+        desc: 'Cantilevered glass duplex beside a calm lagoon with private yacht access and dusk water reflections.'
+      }
+    };
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const svg = document.getElementById('floor-svg');
+    const rail = document.getElementById('floor-rail');
+    const tooltip = document.getElementById('floor-tooltip');
+    const extCam = document.getElementById('ext-camera');
+    const extLayer = document.getElementById('exterior-layer');
+    const intLayer = document.getElementById('interior-layer');
+    const intPhoto = document.getElementById('int-photo');
+    const intWrap = document.getElementById('int-photo-wrap');
+    const flash = document.getElementById('fly-flash');
+
+    let mode = 'exterior';
+    let activeFloor = FLOORS[2]; // 11B default
+    const polyMap = new Map();
+    const chipMap = new Map();
+
+    // Linear perspective grid matching tower corners in ext_grid.jpg!
+    const TOP_L = 142, TOP_C = 110, TOP_R = 152;
+    const BOT_L = 348, BOT_C = 360, BOT_R = 352;
+    const N = 10;
+
+    function polyPoints(f) {
+      if (f.customTop) return f.customTop.map(p => p.join(',')).join(' ');
+      const t0 = f.idx / N;
+      const t1 = (f.idx + 1) / N;
+      const pts = [
+        [188, lerp(TOP_L, BOT_L, t0)],
+        [248, lerp(TOP_C, BOT_C, t0)],
+        [540, lerp(TOP_R, BOT_R, t0)],
+        [540, lerp(TOP_R, BOT_R, t1)],
+        [248, lerp(TOP_C, BOT_C, t1)],
+        [188, lerp(TOP_L, BOT_L, t1)],
+      ];
+      return pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
     }
+
+    function polyCenterPct(f) {
+      if (f.customTop) return { x: 36, y: 20 };
+      const tm = (f.idx + 0.5) / N;
+      return { x: 38.5, y: ((lerp(TOP_C, BOT_C, tm) + lerp(TOP_R, BOT_R, tm)) / 2 / 562) * 100 };
+    }
+
+    FLOORS.forEach((f) => {
+      const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      poly.setAttribute('points', polyPoints(f));
+      poly.classList.add('floor-poly');
+      poly.dataset.code = f.code;
+      poly.addEventListener('mouseenter', (e) => showHover(f, e));
+      poly.addEventListener('mousemove', (e) => moveTooltip(e));
+      poly.addEventListener('mouseleave', () => clearHover());
+      poly.addEventListener('click', () => enterFloor(f));
+      svg.appendChild(poly);
+      polyMap.set(f.code, poly);
+
+      const chip = document.createElement('button');
+      chip.className = 'floor-chip';
+      chip.innerHTML = `<strong>${f.code}</strong><span>${f.size.replace(' sq ft','')}</span>`;
+      chip.addEventListener('mouseenter', () => {
+        showHover(f, null);
+        // Position tooltip neatly next to the highlighted tower balcony!
+        const c = polyCenterPct(f);
+        tooltip.style.left = (window.innerWidth * 0.54) + 'px';
+        tooltip.style.top = (window.innerHeight * (c.y / 100)) + 'px';
+      });
+      chip.addEventListener('mouseleave', () => clearHover());
+      chip.addEventListener('click', () => enterFloor(f));
+      rail.appendChild(chip);
+      chipMap.set(f.code, chip);
+    });
+
+    function showHover(f, e) {
+      clearHover();
+      polyMap.get(f.code)?.classList.add('active-hover');
+      chipMap.get(f.code)?.classList.add('hot');
+      document.getElementById('tt-code').textContent = f.code;
+      document.getElementById('tt-name').textContent = f.name;
+      document.getElementById('tt-size').textContent = `${f.size} • ${f.beds}`;
+      document.getElementById('tt-price').textContent = f.price;
+      const st = document.getElementById('tt-status');
+      st.textContent = f.status;
+      st.classList.toggle('res', f.status !== 'AVAILABLE');
+      tooltip.style.display = 'block';
+      if (e) moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      tooltip.style.left = Math.min(window.innerWidth - 260, e.clientX) + 'px';
+      tooltip.style.top = Math.max(90, Math.min(window.innerHeight - 100, e.clientY)) + 'px';
+    }
+
+    function clearHover() {
+      polyMap.forEach(p => p.classList.remove('active-hover'));
+      chipMap.forEach(c => c.classList.remove('hot'));
+      tooltip.style.display = 'none';
+    }
+
+    function enterFloor(f, instant = false) {
+      activeFloor = f;
+      clearHover();
+      mode = 'flying';
+      const c = polyCenterPct(f);
+      extCam.style.transformOrigin = `${c.x}% ${c.y}%`;
+      if (!instant) {
+        extCam.classList.add('flying');
+        extCam.style.transform = 'scale(3.4)';
+        setTimeout(() => { flash.style.opacity = '1'; }, 520);
+        setTimeout(() => finishEnter(f), 940);
+      } else {
+        finishEnter(f);
+      }
+    }
+
+    function finishEnter(f) {
+      mode = 'interior';
+      extLayer.classList.add('hidden-layer');
+      intLayer.classList.remove('hidden-layer');
+      extCam.classList.remove('flying');
+      extCam.style.transform = 'scale(1)';
+      document.getElementById('floor-rail').classList.add('hidden');
+      document.getElementById('ext-hint').classList.add('hidden');
+      document.getElementById('btn-back').classList.remove('hidden');
+      document.getElementById('unit-card').classList.remove('hidden');
+      document.getElementById('room-dock').classList.remove('hidden');
+      setRoom(f.startRoom || 'living');
+      setTimeout(() => { flash.style.opacity = '0'; }, 120);
+    }
+
+    function setRoom(key, btn) {
+      const r = ROOMS[key];
+      if (!r) return;
+      intPhoto.style.opacity = '0.25';
+      setTimeout(() => {
+        intPhoto.src = r.img;
+        intPhoto.style.opacity = '1';
+      }, 170);
+      document.getElementById('u-code').textContent = `FLOOR ${activeFloor.code} • ${r.title.toUpperCase()}`;
+      document.getElementById('u-name').textContent = activeFloor.name;
+      document.getElementById('u-desc').textContent = `${activeFloor.size} • ${activeFloor.beds} • ${activeFloor.price} — ${r.desc}`;
+      document.querySelectorAll('.room-btn').forEach(b => b.classList.toggle('active', b.dataset.room === key));
+      if (btn) btn.classList.add('active');
+    }
+
+    function exitToTower() {
+      mode = 'exterior';
+      intLayer.classList.add('hidden-layer');
+      extLayer.classList.remove('hidden-layer');
+      extCam.style.transform = 'scale(1)';
+      document.getElementById('floor-rail').classList.remove('hidden');
+      document.getElementById('ext-hint').classList.remove('hidden');
+      document.getElementById('btn-back').classList.add('hidden');
+      document.getElementById('unit-card').classList.add('hidden');
+      document.getElementById('room-dock').classList.add('hidden');
+    }
+
+    // Silky smooth 2.5D mouse-parallax drift (like a live cinema gimbal!)
+    window.addEventListener('mousemove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (mode === 'exterior') {
+        extCam.style.transform = `scale(1.035) translate3d(${(-nx * 1.1).toFixed(2)}%, ${(-ny * 0.7).toFixed(2)}%, 0)`;
+      } else if (mode === 'interior') {
+        intWrap.style.transform = `translate3d(${(-nx * 2.2).toFixed(2)}%, ${(-ny * 1.4).toFixed(2)}%, 0)`;
+      }
+    });
+
     function openBooking() {
-      const f = window.__TOUR__ && window.__TOUR__.activeFloor;
-      document.getElementById('book-unit-lbl').textContent = f ? `Residence: ${f.code} — ${f.name} (${f.price})` : 'Select any residence for a private tour';
+      document.getElementById('book-sub').textContent = `Residence: ${activeFloor.code} — ${activeFloor.name} (${activeFloor.size} • ${activeFloor.price})`;
       document.getElementById('book-modal').classList.add('open');
     }
-    function submitBooking(e) {
+    function submitBook(e) {
       e.preventDefault();
       document.getElementById('book-modal').classList.remove('open');
       e.target.reset();
       const t = document.getElementById('toast'); t.style.display = 'block';
       setTimeout(() => t.style.display = 'none', 3200);
     }
+
+    // Expose hook for Playwright verification
+    window.__AURELIA__ = { FLOORS, showHover, enterFloor, setRoom, exitToTower };
   </script>
-  <script type="module" src="./tour.js"></script>
 </body>
 </html>
