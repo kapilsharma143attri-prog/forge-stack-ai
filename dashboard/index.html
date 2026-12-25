@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORGE STACK AI — 4-Floor CEO Tower Command Center</title>
+  <meta name="description" content="Live automated command center controlling CEO, Web Designer, Content Writer, and Client Finder AI floors." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0d12;
+      --panel: #151720;
+      --panel-2: #1c1f2b;
+      --metal: #2b2e3b;
+      --line: rgba(255,255,255,0.1);
+      --orange: #ff6b2b;
+      --amber: #ffa63d;
+      --green: #34d399;
+      --red: #ff3b5c;
+      --text: #f5f3ef;
+      --muted: #9da2b5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(255,107,43,0.14), transparent 36%),
+        radial-gradient(circle at 86% 78%, rgba(255,166,61,0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(12,13,18,0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; letter-spacing: .1em; font-size: 16px; }
+    .gear-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      color: #160c05; display: grid; place-items: center; font-size: 20px; font-weight: 900;
+      box-shadow: 0 0 18px rgba(255,107,43,0.5);
+    }
+    .gear-spin { display: inline-block; animation: spin 10s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hdr-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; background: rgba(52,211,153,0.14);
+      border: 1px solid rgba(52,211,153,0.45); color: var(--green); font-family: 'Orbitron', sans-serif;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.3s infinite alternate; }
+    @keyframes pulse { from { opacity: .4; } to { opacity: 1; } }
+    .btn {
+      padding: 8px 16px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 12.5px; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--orange); }
+    .btn-orange { background: linear-gradient(135deg, var(--orange), var(--amber)); color: #160b04; border: none; }
+
+    .layout {
+      max-width: 1280px; margin: 0 auto; padding: 26px 24px 48px;
+      display: grid; grid-template-columns: 380px 1fr; gap: 26px; align-items: start;
+    }
+
+    /* === 4-FLOOR TOWER (Inspired by User's Image!) === */
+    .tower-wrap {
+      background: linear-gradient(180deg, #242733, #171923);
+      border: 2px solid #494d61;
+      border-radius: 18px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.14);
+      position: relative;
+    }
+    .tower-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: .16em; color: var(--amber);
+    }
+    .floor-module {
+      display: grid; grid-template-columns: 44px 1fr 56px; gap: 12px; align-items: center;
+      background: linear-gradient(180deg, #d7d2c8, #b5afa4);
+      color: #201e1c;
+      border: 2px solid #7d7870;
+      border-radius: 10px;
+      padding: 14px 12px;
+      margin-bottom: 12px;
+      position: relative;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.55), 0 8px 18px rgba(0,0,0,0.35);
+      transition: filter .2s;
+    }
+    .floor-module.off {
+      filter: grayscale(0.55) brightness(0.76);
+    }
+    .floor-module:last-of-type { margin-bottom: 0; }
+    .plug-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: #2f2924; display: grid; place-items: center; font-size: 21px; color: var(--orange);
+      box-shadow: 0 0 0 3px #8a7f72;
+    }
+    .floor-module.on .plug-icon {
+      background: linear-gradient(135deg, #ff5f1f, #ffb238);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255,107,43,0.8), 0 0 0 3px #ff8a3d;
+    }
+    .floor-module.on .plug-icon span { animation: spin 7s linear infinite; display: inline-block; }
+    .floor-label {
+      font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 15px; line-height: 1.05; letter-spacing: .04em; color: #ff4818;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .floor-module.off .floor-label { color: #3a3836; }
+    .floor-role { font-size: 11px; color: #3e3a36; font-weight: 600; margin-top: 3px; }
+    /* Physical Rocker Switch I / O */
+    .rocker {
+      width: 52px; height: 64px; border-radius: 8px; border: 2px solid #2b1d1c;
+      background: linear-gradient(180deg, #5e1a20, #381014);
+      color: rgba(255,255,255,0.6); font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 900;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 6px 0; cursor: pointer; box-shadow: inset 0 4px 10px rgba(0,0,0,0.45);
+      transition: all .18s ease;
+    }
+    .rocker.on {
+      background: linear-gradient(180deg, #ff4757, #c81d25);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255,59,92,0.75), inset 0 -4px 8px rgba(0,0,0,0.3);
+    }
+    .tower-caption {
+      margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted);
+      background: rgba(0,0,0,0.28); padding: 8px; border-radius: 8px;
+    }
+    .tower-caption strong { color: #ffe066; }
+
+    /* === RIGHT COMMAND PANELS === */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+    }
+    .kpi small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .kpi strong { display: block; font-family: 'Orbitron', sans-serif; font-size: 26px; margin-top: 5px; color: var(--amber); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 8px 16px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--muted); font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .tab.active { background: var(--orange); color: #160b04; border-color: var(--orange); }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+    }
+    .card h2 { font-family: 'Orbitron', sans-serif; font-size: 14px; letter-spacing: .12em; color: var(--amber); margin-bottom: 14px; }
+    .asset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .asset {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .asset small { color: var(--orange); font-weight: 800; font-size: 10.5px; letter-spacing: .1em; }
+    .asset strong { font-size: 14.5px; }
+    .asset p { font-size: 12.5px; color: var(--muted); }
+    .log-box {
+      background: #090a0e; border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #b7f5d8;
+      max-height: 360px; overflow-y: auto; white-space: pre-wrap; line-height: 1.55;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: left; }
+    th { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .badge-ok { color: var(--green); font-weight: 800; font-size: 11px; }
+    .badge-warn { color: var(--amber); font-weight: 800; font-size: 11px; }
+    .hidden { display: none; }
+    .report-pre {
+      background: #0b0c11; border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: #e8e5df;
+      white-space: pre-wrap; max-height: 500px; overflow-y: auto; line-height: 1.6;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .asset-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="gear-badge"><span class="gear-spin">✳</span></div>
+      <div>
+        FORGE STACK AI
+        <div style="font-family:Inter,sans-serif; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:.04em;">4-Floor Automated Agency Command Center</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <span class="live-pill"><span class="live-dot"></span> AUTOMATION LIVE</span>
+      <button class="btn btn-orange" onclick="runCycle()">⚡ Run Cycle Now</button>
+      <a class="btn" href="/web-designer/agency-site/" target="_blank">Open Agency Site ↗</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: 4-Floor Tower with Interactive Power Switches -->
+    <section class="tower-wrap tilt-3d" aria-label="4-Floor AI Agency Tower">
+      <div class="tower-head">
+        <span>AGENCY TOWER</span>
+        <span id="cycle-badge">CYCLE #0</span>
+      </div>
+      <div id="tower-floors"></div>
+      <div class="tower-caption">
+        <strong>"Log hire kar liye"</strong> &mdash; Toggle any floor switch I / O live!
+      </div>
+    </section>
+
+    <!-- RIGHT: KPIs + Tabbed Command Panels -->
+    <section>
+      <div class="kpi-grid">
+        <div class="kpi"><small>Web Assets</small><strong id="k-web">0</strong></div>
+        <div class="kpi"><small>Content Pieces</small><strong id="k-content">0</strong></div>
+        <div class="kpi"><small>CRM Targets</small><strong id="k-leads">0</strong></div>
+        <div class="kpi"><small>QC Checks Passed</small><strong id="k-qc">0</strong></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('assets', this)">All Assets</button>
+        <button class="tab" onclick="showTab('qc', this)">HTML &amp; SEO Audit</button>
+        <button class="tab" onclick="showTab('leads', this)">Client Pipeline</button>
+        <button class="tab" onclick="showTab('logs', this)">Live Worker Log</button>
+        <button class="tab" onclick="showTab('report', this)">Morning Report</button>
+      </div>
+
+      <div class="card" id="tab-assets">
+        <h2>FLOOR OUTPUTS &amp; LIVE DEMOS</h2>
+        <div class="asset-grid">
+          <div class="asset"><small>FLOOR 3 &bull; WEB DESIGNER</small><strong>Flagship Agency Website</strong><p>INR/USD pricing toggle, ROI revenue-leak calculator, live demos &amp; modal.</p><a class="btn btn-orange" href="/web-designer/agency-site/" target="_blank">Preview Site ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #1</small><strong>Aura Dental &amp; Skin Clinic</strong><p>India's #1 high-converting niche with working 24/7 AI appointment bot.</p><a class="btn" href="/web-designer/templates/clinic-ai/" target="_blank">Open Demo ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #2</small><strong>Vera Estates Luxury</strong><p>Global real estate showcase with category filter &amp; viewing scheduler.</p><a class="btn" href="/web-designer/templates/realestate-luxe/" target="_blank">Open Demo ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; TEMPLATE #3</small><strong>Apex Scholars Coaching</strong><p>EdTech funnel with working Hinglish + English AI admission counselor.</p><a class="btn" href="/web-designer/templates/coaching-edtech/" target="_blank">Open Demo ↗</a></div>
+          <div class="asset"><small>FLOOR 3 &bull; SALES DECK</small><strong>Printable Proposal Deck</strong><p>6-slide client pitch deck with live client-name sync &amp; PDF export.</p><a class="btn" href="/web-designer/proposal-deck/" target="_blank">Launch Deck ↗</a></div>
+          <div class="asset"><small>FLOOR 2 &bull; CONTENT WRITER</small><strong>30-Day Pack, 15 Scripts &amp; 5 Blogs</strong><p>Reels/Shorts scripts, LinkedIn/X posts, 5 carousels, SEO blogs &amp; CLI tool.</p><a class="btn" href="/content-writer/30_DAY_CALENDAR.md" target="_blank">Read Calendar ↗</a></div>
+          <div class="asset"><small>FLOOR 1 &bull; CLIENT FINDER</small><strong>2026 Research &amp; Outreach Scripts</strong><p>India/Global pricing, 10 WhatsApp/Email/DM scripts &amp; 15-pt scorecard.</p><a class="btn" href="/client-finder/OUTREACH_PLAYBOOK.md" target="_blank">Open Playbook ↗</a></div>
+          <div class="asset"><small>BONUS &bull; 3D WEBGL PORTFOLIO</small><strong>NEON SHORE (Vice City Style Game)</strong><p>Interactive 3D browser world showcasing custom Three.js engineering.</p><a class="btn" href="https://kapilsharma143attri-prog.github.io/neon-shore/" target="_blank">Launch Game ↗</a></div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="tab-qc">
+        <h2>AUTOMATED HTML, SEO &amp; LINK AUDIT</h2>
+        <div id="qc-wrap"></div>
+      </div>
+
+      <div class="card hidden" id="tab-leads">
+        <h2>TARGET NICHES &amp; CRM PIPELINE (TEMPLATE — NO SPAM)</h2>
+        <div style="overflow-x:auto;"><table id="leads-table"></table></div>
+      </div>
+
+      <div class="card hidden" id="tab-logs">
+        <h2>OVERNIGHT AUTOMATION ACTIVITY LOG</h2>
+        <div class="log-box" id="log-box">Loading logs...</div>
+      </div>
+
+      <div class="card hidden" id="tab-report">
+        <h2>MORNING EXECUTIVE REPORT (LIVE)</h2>
+        <pre class="report-pre" id="report-box">Loading morning report...</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ORDER = ['ceo', 'web_designer', 'content_writer', 'client_finder'];
+    const ICONS = { ceo: '✳', web_designer: '◈', content_writer: '✎', client_finder: '◎' };
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      ['assets','qc','leads','logs','report'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('hidden', k !== id);
+      });
+      if (id === 'logs') loadLogs();
+      if (id === 'report') loadReport();
+      if (id === 'leads') loadLeads();
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        document.getElementById('cycle-badge').textContent = `CYCLE #${data.cycle_count}`;
+        document.getElementById('k-web').textContent = data.metrics.web_assets_built;
+        document.getElementById('k-content').textContent = data.metrics.content_pieces_ready;
+        document.getElementById('k-leads').textContent = data.metrics.target_niches_mapped;
+        document.getElementById('k-qc').textContent = data.metrics.audits_passed;
+
+        const wrap = document.getElementById('tower-floors');
+        wrap.innerHTML = '';
+        for (const key of ORDER) {
+          const f = data.floors[key];
+          if (!f) continue;
+          const div = document.createElement('div');
+          div.className = 'floor-module ' + (f.enabled ? 'on' : 'off');
+          div.innerHTML = `
+            <div class="plug-icon"><span>${ICONS[key] || '✳'}</span></div>
+            <div>
+              <div class="floor-label">${f.label}</div>
+              <div class="floor-role">${f.role}</div>
+              <div style="font-size:10px; color:#5a5248; margin-top:4px;">${f.last_task || ''}</div>
+            </div>
+            <button class="rocker ${f.enabled ? 'on' : ''}" title="Toggle ${f.label}" onclick="toggleFloor('${key}')">
+              <span>I</span><span>O</span>
+            </button>`;
+          wrap.appendChild(div);
+        }
+
+        const qcw = document.getElementById('qc-wrap');
+        if (!data.qc_summary || !data.qc_summary.length) {
+          qcw.innerHTML = '<p style="color:var(--muted);">No audits yet — click "Run Cycle Now".</p>';
+        } else {
+          qcw.innerHTML = '<table><tr><th>Page</th><th>KB</th><th>Title / Meta / H1</th><th>Status</th></tr>' +
+            data.qc_summary.map(r => `<tr>
+              <td><code>${r.path}</code></td>
+              <td>${r.size_kb}</td>
+              <td>${r.checks}</td>
+              <td class="${r.issues.length ? 'badge-warn' : 'badge-ok'}">${r.issues.length ? r.issues.join(', ') : 'PASS ✓'}</td>
+            </tr>`).join('') + '</table>';
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function toggleFloor(key) {
+      await fetch('/api/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ floor: key })
+      });
+      await loadStatus();
+      loadLogs();
+    }
+
+    async function runCycle() {
+      const btn = document.querySelector('.btn-orange');
+      btn.textContent = 'Running...';
+      await fetch('/api/run-cycle', { method: 'POST' });
+      await loadStatus();
+      await loadLogs();
+      await loadReport();
+      btn.textContent = '⚡ Run Cycle Now';
+    }
+
+    async function loadLogs() {
+      const r = await fetch('/api/logs');
+      document.getElementById('log-box').textContent = await r.text();
+    }
+
+    async function loadReport() {
+      const r = await fetch('/api/report');
+      document.getElementById('report-box').textContent = await r.text();
+    }
+
+    async function loadLeads() {
+      const r = await fetch('/api/leads');
+      const rows = await r.json();
+      const tbl = document.getElementById('leads-table');
+      tbl.innerHTML = '<tr><th>ID</th><th>Business &amp; Niche</th><th>Market</th><th>Est Value</th><th>Demo</th><th>Status</th></tr>' +
+        rows.map(x => `<tr>
+          <td>${x.id}</td>
+          <td><strong>${x.business_name || x.niche}</strong><br><small style="color:var(--muted)">${x.niche} &bull; ${x.city_region}</small>${x.public_url ? `<br><a href="${x.public_url}" target="_blank" style="color:var(--amber);font-size:11px;">${x.public_url.replace('https://','')}</a>` : ''}</td>
+          <td>${x.market}</td>
+          <td>${x.est_value}</td>
+          <td><a href="/web-designer/templates/${x.recommended_demo || 'clinic-ai'}/" target="_blank" style="color:var(--green);font-size:11px;">${x.recommended_demo || 'demo'} ↗</a></td>
+          <td class="badge-ok">${x.status}</td>
+        </tr>`).join('');
+    }
+
+    loadStatus();
+    loadLogs();
+    loadReport();
+    setInterval(loadStatus, 10000);
+  </script>
+  <script type="module">
+    import { enableTilt3D } from '../assets/js/tilt3d.js';
+    enableTilt3D('.tilt-3d');
+  </script>
+</body>
+</html>
