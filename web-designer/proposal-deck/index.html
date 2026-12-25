@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORGE STACK AI — Client Growth Proposal Deck</title>
+  <meta name="description" content="Printable 6-slide client proposal deck for pitching Web Design + AI Automation packages." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #0b0c10; color: #f5f3ef; padding: 24px; }
+    .toolbar {
+      max-width: 960px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between; background: #141722; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .toolbar input, .toolbar select { padding: 8px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.2); background: #0b0c10; color: #fff; font-size: 13px; }
+    .btn { background: #ff6b2b; color: #140b06; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .slide {
+      max-width: 960px; min-height: 460px; margin: 0 auto 22px; background: #13151d;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 48px;
+      display: flex; flex-direction: column; justify-content: center; page-break-after: always;
+    }
+    .kicker { color: #ff8c42; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; margin-bottom: 10px; }
+    h1, h2 { font-family: 'Space Grotesk', sans-serif; line-height: 1.08; margin-bottom: 16px; }
+    h1 { font-size: 46px; }
+    h2 { font-size: 32px; }
+    p, li { color: #b5b9c7; font-size: 16px; line-height: 1.65; }
+    ul { margin-left: 20px; display: grid; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .box { background: #1a1e2b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; }
+    .box strong { color: #ff9f43; font-size: 22px; display: block; margin-top: 6px; }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .toolbar, #deck-3d { display: none !important; }
+      .slide { border: none; border-radius: 0; min-height: 100vh; background: #fff; color: #111; }
+      p, li { color: #333; }
+      .box { background: #f4f4f6; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <input id="client-inp" value="Your Client Business" oninput="syncClient()" placeholder="Client Name" />
+      <select id="cur-sel" onchange="syncClient()">
+        <option value="INR">INR (₹)</option>
+        <option value="USD">USD ($)</option>
+      </select>
+    </div>
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="slide" style="position:relative; overflow:hidden;">
+    <canvas id="deck-3d" style="position:absolute; right:-40px; top:0; width:440px; height:460px; pointer-events:none; opacity:0.85;"></canvas>
+    <div style="position:relative; z-index:1;">
+      <div class="kicker">FORGE STACK AI &bull; PROPOSAL DECK</div>
+      <h1>24/7 Growth System for <span class="cname" style="color:#ff6b2b;">Your Client Business</span></h1>
+      <p>High-Speed Conversion Website + Instant WhatsApp / AI Lead Qualification + Automated Booking &amp; CRM Sync.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="kicker">SLIDE 02 &bull; THE REVENUE LEAK</div>
+    <h2>Why Great Businesses Lose Ready-to-Buy Leads</h2>
+    <ul>
+      <li>Slow mobile websites lose impatient visitors before they ever see your offer.</li>
+      <li>After-hours &amp; peak-time WhatsApp inquiries wait hours — prospects book competitors instead.</li>
+      <li>Unstructured chats cause forgotten follow-ups and zero visibility into conversion rates.</li>
+    </ul>
+  </div>
+
+  <div class="slide">
+    <div class="kicker">SLIDE 03 &bull; OUR SOLUTION</div>
+    <h2>One Connected System Working 24/7</h2>
+    <div class="grid-3">
+      <div class="box"><h3>1. Fast Website</h3><p>Mobile-first landing pages built to convert clicks into taps in under 2 seconds.</p></div>
+      <div class="box"><h3>2. AI Responder</h3><p>Replies in under 30 seconds in English &amp; Hinglish, qualifies needs &amp; shares slots.</p></div>
+      <div class="box"><h3>3. Auto CRM</h3><p>Every lead logs straight into Sheets/CRM with reminders &amp; review follow-ups.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="kicker">SLIDE 04 &bull; 10-DAY TIMELINE</div>
+    <h2>From Kickoff to Live Leads in Under Two Weeks</h2>
+    <ul>
+      <li><strong>Days 1–2:</strong> Audit, copywriting, brand palette &amp; booking flow map.</li>
+      <li><strong>Days 3–6:</strong> Responsive web build + mobile CTA bar + SEO foundations.</li>
+      <li><strong>Days 7–9:</strong> AI bot training, WhatsApp/Sheet webhook sync &amp; reminder drips.</li>
+      <li><strong>Day 10:</strong> Live QA testing, team handoff &amp; launch!</li>
+    </ul>
+  </div>
+
+  <div class="slide">
+    <div class="kicker">SLIDE 05 &bull; INVESTMENT OPTIONS</div>
+    <h2>Choose Your Launch Tier</h2>
+    <div class="grid-3">
+      <div class="box"><h3>Launch Pad</h3><strong id="pr1">₹28,000</strong><p id="rt1">+ ₹5,000/mo care plan</p></div>
+      <div class="box" style="border:1.5px solid #ff6b2b;"><h3>Growth Engine ⭐</h3><strong id="pr2">₹58,000</strong><p id="rt2">+ ₹10,000/mo optimization</p></div>
+      <div class="box"><h3>Dominate AI</h3><strong id="pr3">₹1,25,000</strong><p id="rt3">+ ₹18,000/mo retainer</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="kicker">SLIDE 06 &bull; NEXT STEP</div>
+    <h2>Ready to Upgrade <span class="cname" style="color:#ff6b2b;">Your Client Business</span>?</h2>
+    <p>Reply "APPROVED" with your preferred tier to lock this week&rsquo;s build slot. 50% kickoff deposit, 50% on live launch.</p>
+  </div>
+
+  <script>
+    function syncClient() {
+      const n = document.getElementById('client-inp').value || 'Your Business';
+      document.querySelectorAll('.cname').forEach(el => el.textContent = n);
+      const isInr = document.getElementById('cur-sel').value === 'INR';
+      document.getElementById('pr1').textContent = isInr ? '₹28,000' : '$1,500';
+      document.getElementById('rt1').textContent = isInr ? '+ ₹5,000/mo care plan' : '+ $300/mo care plan';
+      document.getElementById('pr2').textContent = isInr ? '₹58,000' : '$3,200';
+      document.getElementById('rt2').textContent = isInr ? '+ ₹10,000/mo optimization' : '+ $550/mo optimization';
+      document.getElementById('pr3').textContent = isInr ? '₹1,25,000' : '$6,500';
+      document.getElementById('rt3').textContent = isInr ? '+ ₹18,000/mo retainer' : '+ $950/mo retainer';
+    }
+  </script>
+  <script type="module">
+    import { mountDeck3D } from '../../assets/js/hero3d.js';
+    try { mountDeck3D(document.getElementById('deck-3d')); } catch (e) { console.warn('3D fallback:', e); }
+  </script>
+</body>
+</html>
