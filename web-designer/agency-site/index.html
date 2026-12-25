@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORGE STACK AI — High-Converting Web Design &amp; AI Automation Agency</title>
+  <meta name="description" content="We build high-speed conversion websites paired with 24/7 WhatsApp, SMS & Voice AI agents that qualify and book every lead in under 30 seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151d;
+      --surface-2: #1a1d28;
+      --line: rgba(255,255,255,0.1);
+      --text: #f5f3ef;
+      --muted: #a4a8b8;
+      --accent: #ff6b2b;
+      --accent-2: #ff9f43;
+      --good: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 12, 16, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px;
+      display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #120d0a; font-weight: 900; font-size: 18px;
+      box-shadow: 0 0 20px rgba(255, 107, 43, 0.4);
+    }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .15s; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; text-decoration: none; border: none; transition: transform .16s, box-shadow .16s, background .16s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #140b06;
+      box-shadow: 0 8px 26px rgba(255,107,43,0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255,107,43,0.48); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.3); }
+
+    /* Hero */
+    .hero {
+      padding: 86px 0 68px;
+      position: relative;
+      background: radial-gradient(circle at 78% 18%, rgba(255,107,43,0.22), transparent 44%),
+                  radial-gradient(circle at 12% 72%, rgba(255,159,67,0.12), transparent 40%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,107,43,0.12); border: 1px solid rgba(255,107,43,0.4);
+      font-size: 12px; font-weight: 600; color: var(--accent-2); margin-bottom: 18px;
+    }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 10px var(--good); }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 60px); line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent); }
+    .lead { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; color: var(--muted); }
+    .trust-strip strong { color: var(--text); }
+
+    /* Tower Status Card in Hero */
+    .tower-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .tower-title { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 700; margin-bottom: 14px; }
+    .floor-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 14px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.06); margin-bottom: 10px;
+    }
+    .floor-row strong { display: block; font-size: 14px; }
+    .floor-row small { color: var(--muted); font-size: 12px; }
+    .badge-on {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); color: var(--good); border: 1px solid rgba(52,211,153,0.4);
+    }
+
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-kicker { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin-bottom: 12px; }
+    .sec-head p { color: var(--muted); }
+
+    /* Portfolio */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(255,107,43,0.45); transform: translateY(-3px); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent-2);
+      background: rgba(255,107,43,0.12); padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    .card ul { list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: #d9dce7; margin-bottom: 18px; }
+    .card ul li::before { content: "✓ "; color: var(--good); font-weight: 800; }
+
+    /* ROI Calculator */
+    .calc-box {
+      background: linear-gradient(145deg, var(--surface), #17121b);
+      border: 1px solid rgba(255,107,43,0.35); border-radius: 20px; padding: 34px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+    }
+    .slider-group { margin-bottom: 18px; }
+    .slider-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .calc-result {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 26px; text-align: center;
+    }
+    .calc-num { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .calc-sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    /* Pricing toggle */
+    .currency-toggle {
+      display: inline-flex; padding: 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); margin-top: 14px;
+    }
+    .currency-toggle button {
+      padding: 7px 18px; border: none; background: transparent; color: var(--muted); font-weight: 700; border-radius: 7px; cursor: pointer;
+    }
+    .currency-toggle button.active { background: var(--accent); color: #120b06; }
+    .price-card.featured { border: 1.5px solid var(--accent); box-shadow: 0 18px 46px rgba(255,107,43,0.16); }
+    .price-val { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; margin: 6px 0 2px; }
+    .price-retainer { font-size: 13px; color: var(--accent-2); margin-bottom: 16px; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none; color: var(--text);
+      padding: 18px 20px; font-weight: 600; font-size: 15px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-a { padding: 0 20px 18px; color: var(--muted); font-size: 14px; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+      display: none; place-items: center; z-index: 60; padding: 20px;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      background: var(--surface); border: 1px solid rgba(255,107,43,0.45); border-radius: 18px;
+      padding: 28px; width: min(460px, 100%);
+    }
+    .modal h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-bottom: 6px; }
+    .modal input, .modal select {
+      width: 100%; padding: 11px 13px; margin-top: 10px; border-radius: 9px;
+      background: var(--bg); border: 1px solid var(--line); color: var(--text); font-size: 14px;
+    }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 80; display: none;
+      background: #102a22; border: 1px solid var(--good); color: #d8ffef; padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .calc-box, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#top" class="brand"><span class="brand-mark">✳</span> FORGE STACK AI</a>
+        <div class="nav-links">
+          <a href="#demos">Live Demos</a>
+          <a href="#calculator">ROI Leak Calc</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <button class="btn btn-primary" onclick="openModal()">Get Free Audit</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill"><span class="dot-live"></span> 4 Automated Floors &bull; Live 24/7 Growth Systems</div>
+          <h1>Websites That Don&rsquo;t Just Look Good. They <span>Book Leads</span> in 30 Seconds.</h1>
+          <p class="lead">
+            Stop losing high-ticket calls and WhatsApp inquiries after 7 PM. We combine high-speed conversion websites with 24/7 AI WhatsApp, SMS &amp; Voice agents synced straight to your CRM.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" onclick="openModal()">Book 10-Min Demo Call</button>
+            <a class="btn btn-ghost" href="#demos">Explore Live Templates</a>
+            <a class="btn btn-ghost" href="../../dashboard/">Open CEO Tower OS</a>
+          </div>
+          <div class="trust-strip">
+            <span><strong>&lt;30s</strong> Lead Response</span>
+            <span><strong>5–10 Days</strong> Launch Speed</span>
+            <span><strong>INR &amp; USD</strong> Flexible Plans</span>
+          </div>
+        </div>
+
+        <div class="tower-card" style="position:relative; padding:0; overflow:hidden; min-height:420px; background:radial-gradient(circle at 50% 42%, rgba(255,107,43,0.18), rgba(13,15,24,0.92) 72%);">
+          <canvas id="hero-3d-canvas" style="width:100%; height:420px; display:block;"></canvas>
+          <div style="position:absolute; top:14px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; pointer-events:none;">
+            <span style="font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-2); font-weight:800;">Interactive 3D Tower &bull; Move Mouse</span>
+            <span class="badge-on">4 FLOORS LIVE</span>
+          </div>
+          <div style="position:absolute; bottom:14px; left:16px; right:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; pointer-events:none;">
+            <div style="background:rgba(12,14,22,0.78); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 8px; text-align:center;"><strong style="font-size:11px; color:#ff9f43;">CEO</strong></div>
+            <div style="background:rgba(12,14,22,0.78); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 8px; text-align:center;"><strong style="font-size:11px; color:#38bdf8;">WEB 3D</strong></div>
+            <div style="background:rgba(12,14,22,0.78); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 8px; text-align:center;"><strong style="font-size:11px; color:#ffb86b;">CONTENT</strong></div>
+            <div style="background:rgba(12,14,22,0.78); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 8px; text-align:center;"><strong style="font-size:11px; color:#34d399;">CLIENTS</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Interactive Portfolio</div>
+          <h2>Live Industry Demos You Can Test Right Now</h2>
+          <p>Built from scratch with fast HTML/CSS/JS, interactive AI booking assistants, and mobile-first conversion architecture.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card tilt-3d">
+            <span class="tag">HEALTHCARE &bull; INDIA</span>
+            <h3>Aura Dental &amp; Skin Clinic</h3>
+            <p>Trust-first clinic site with a working 24/7 WhatsApp-style AI appointment booking assistant &amp; sticky mobile CTA.</p>
+            <ul>
+              <li>Doctor profiles &amp; verified reviews layout</li>
+              <li>Interactive instant slot booking bot</li>
+              <li>Sub-second load speed</li>
+            </ul>
+            <a class="btn btn-ghost" href="../templates/clinic-ai/">Open Live Demo &rarr;</a>
+          </div>
+          <div class="card tilt-3d">
+            <span class="tag">REAL ESTATE &bull; GLOBAL</span>
+            <h3>Vera Estates Luxury</h3>
+            <p>Editorial luxury property showcase for UAE, US &amp; India brokers with live category filtering &amp; instant tour drawer.</p>
+            <ul>
+              <li>Instant Penthouse / Villa / Waterfront filter</li>
+              <li>Private tour scheduler form</li>
+              <li>High-ticket gold &amp; obsidian styling</li>
+            </ul>
+            <a class="btn btn-ghost" href="../templates/realestate-luxe/">Open Live Demo &rarr;</a>
+          </div>
+          <div class="card tilt-3d">
+            <span class="tag">EDTECH &bull; COACHING</span>
+            <h3>Apex Scholars Academy</h3>
+            <p>High-velocity student conversion funnel featuring batch cards and a live Hinglish + English AI Counselor chat.</p>
+            <ul>
+              <li>Scholarship &amp; demo-class capture</li>
+              <li>Multilingual instant FAQ screening bot</li>
+              <li>Built for Meta/Google ad spikes</li>
+            </ul>
+            <a class="btn btn-ghost" href="../templates/coaching-edtech/">Open Live Demo &rarr;</a>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <span class="tag">SALES ASSET</span>
+            <h3>Interactive Printable Client Proposal Deck</h3>
+            <p>6-slide branded deck with package switching &amp; one-click PDF export to close high-ticket retainers faster.</p>
+            <a class="btn btn-ghost" href="../proposal-deck/">Launch Proposal Deck &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="tag">INTERACTIVE 3D / WEBGL</span>
+            <h3>Custom 3D Showcase Capability</h3>
+            <p>Need a jaw-dropping interactive hero or branded browser experience? We build real-time Three.js worlds — play our live <em>NEON SHORE</em> coastal 3D demo right in your browser.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="https://kapilsharma143attri-prog.github.io/neon-shore/" target="_blank">Play Live 3D Demo &rarr;</a>
+              <button class="btn btn-ghost" onclick="openModal('Tier 3 — Dominate AI / 3D')">Request 3D Concept</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="calc-box">
+          <div>
+            <div class="sec-kicker">Revenue Leak Estimator</div>
+            <h2 style="font-size:30px;">How Much Do Missed Leads Cost You?</h2>
+            <p style="color:var(--muted); margin-bottom:22px; font-size:14.5px;">Most businesses lose 25–40% of inquiries simply because nobody replies within 5 minutes. Estimate your upside below (illustrative calculator).</p>
+            <div class="slider-group">
+              <label><span>Monthly Inbound Leads</span><span id="lbl-leads">120</span></label>
+              <input id="inp-leads" type="range" min="20" max="600" step="10" value="120" oninput="updateCalc()" />
+            </div>
+            <div class="slider-group">
+              <label><span>Missed / Slow-Reply %</span><span id="lbl-miss">30%</span></label>
+              <input id="inp-miss" type="range" min="10" max="60" step="5" value="30" oninput="updateCalc()" />
+            </div>
+            <div class="slider-group">
+              <label><span>Avg Value per Client (<span id="calc-cur-sym">₹</span>)</span><span id="lbl-val">₹8,000</span></label>
+              <input id="inp-val" type="range" min="1000" max="50000" step="500" value="8000" oninput="updateCalc()" />
+            </div>
+          </div>
+          <div class="calc-result">
+            <div style="font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Estimated Recoverable Revenue / Month</div>
+            <div class="calc-num" id="calc-out">₹57,600</div>
+            <div class="calc-sub" id="calc-year">Assuming a conservative 20% close rate on recovered leads (₹6.9L / year)</div>
+            <button class="btn btn-primary" style="margin-top:20px; width:100%;" onclick="openModal('Growth Engine Audit')">Plug This Leak Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Transparent Investment</div>
+          <h2>Productized Packages. Zero Hidden Fees.</h2>
+          <p>Switch currency below for India (INR) or Global (USD) pricing.</p>
+          <div class="currency-toggle">
+            <button id="cur-inr" class="active" onclick="setCurrency('INR')">INR (₹)</button>
+            <button id="cur-usd" onclick="setCurrency('USD')">USD ($)</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card price-card tilt-3d">
+            <span class="tag">LAUNCH PAD</span>
+            <h3>Conversion Site</h3>
+            <div class="price-val" id="p1-val">₹28,000</div>
+            <div class="price-retainer" id="p1-ret">+ ₹5,000/mo care plan</div>
+            <ul>
+              <li>Custom mobile-first landing page</li>
+              <li>Sticky Call + WhatsApp buttons</li>
+              <li>Google Sheet &amp; instant lead alert</li>
+              <li>5 business days launch</li>
+            </ul>
+            <button class="btn btn-ghost" style="width:100%;" onclick="openModal('Launch Pad')">Choose Launch Pad</button>
+          </div>
+          <div class="card price-card featured tilt-3d">
+            <span class="tag">BEST SELLER ⭐</span>
+            <h3>Growth Engine</h3>
+            <div class="price-val" id="p2-val">₹58,000</div>
+            <div class="price-retainer" id="p2-ret">+ ₹10,000/mo optimization</div>
+            <ul>
+              <li>Up to 5 high-converting pages</li>
+              <li>24/7 AI WhatsApp / Web Booking Bot</li>
+              <li>Auto calendar + reminder drips</li>
+              <li>English &amp; Hinglish support</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="openModal('Growth Engine')">Start Growth Engine</button>
+          </div>
+          <div class="card price-card tilt-3d">
+            <span class="tag">DOMINATE AI</span>
+            <h3>Full AI + 3D Stack</h3>
+            <div class="price-val" id="p3-val">₹1,25,000</div>
+            <div class="price-retainer" id="p3-ret">+ ₹18,000/mo retainer</div>
+            <ul>
+              <li>Custom brand site + 3D hero option</li>
+              <li>24/7 AI Voice Receptionist</li>
+              <li>Deep CRM / n8n / RFQ pipelines</li>
+              <li>Priority founder support</li>
+            </ul>
+            <button class="btn btn-ghost" style="width:100%;" onclick="openModal('Dominate AI')">Book Custom Scope</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container" style="max-width:780px;">
+        <div class="sec-head">
+          <div class="sec-kicker">Questions</div>
+          <h2>Everything Business Owners Ask First</h2>
+        </div>
+        <div class="faq-item open">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">How fast can you launch our new website + AI bot?<span>+</span></button>
+          <div class="faq-a">Launch Pad goes live in 5 business days. Growth Engine (multi-page + 24/7 AI WhatsApp qualification) typically ships in 10 business days once we have your logo and service details.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can the AI responder chat in Hinglish or Hindi?<span>+</span></button>
+          <div class="faq-a">Yes! Our WhatsApp &amp; web chat assistants support English, Hindi, and natural Hinglish so Indian prospects feel completely comfortable while booking.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Do we own the website and leads?<span>+</span></button>
+          <div class="faq-a">100%. All leads flow straight into your own Google Sheet, CRM, or WhatsApp — zero lock-in.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>FORGE STACK AI</strong> &mdash; Web Design &amp; AI Automation Agency &bull; Built for Speed, Clarity &amp; Booked Revenue.
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="lead-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <h3>Request Free 60s Audit</h3>
+      <p style="font-size:13.5px; color:var(--muted);">Tell us your business niche — we&rsquo;ll prepare a custom live teardown &amp; demo link.</p>
+      <form onsubmit="submitLead(event)">
+        <input required id="lead-name" placeholder="Your Name" />
+        <input required id="lead-biz" placeholder="Business / Clinic / Brand Name" />
+        <input required id="lead-contact" placeholder="WhatsApp Number or Email" />
+        <select id="lead-plan">
+          <option>Growth Engine (Web + AI Bot)</option>
+          <option>Launch Pad (Conversion Site)</option>
+          <option>Dominate AI (Voice + 3D + n8n)</option>
+          <option>Just Free 60s Audit</option>
+        </select>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Send Request</button>
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast">Request saved locally! Demo lead captured.</div>
+
+  <script>
+    let cur = 'INR';
+    function setCurrency(c) {
+      cur = c;
+      document.getElementById('cur-inr').classList.toggle('active', c === 'INR');
+      document.getElementById('cur-usd').classList.toggle('active', c === 'USD');
+      if (c === 'INR') {
+        document.getElementById('p1-val').textContent = '₹28,000';
+        document.getElementById('p1-ret').textContent = '+ ₹5,000/mo care plan';
+        document.getElementById('p2-val').textContent = '₹58,000';
+        document.getElementById('p2-ret').textContent = '+ ₹10,000/mo optimization';
+        document.getElementById('p3-val').textContent = '₹1,25,000';
+        document.getElementById('p3-ret').textContent = '+ ₹18,000/mo retainer';
+        const iv = document.getElementById('inp-val');
+        iv.min = 1000; iv.max = 50000; iv.step = 500; iv.value = 8000;
+      } else {
+        document.getElementById('p1-val').textContent = '$1,500';
+        document.getElementById('p1-ret').textContent = '+ $300/mo care plan';
+        document.getElementById('p2-val').textContent = '$3,200';
+        document.getElementById('p2-ret').textContent = '+ $550/mo optimization';
+        document.getElementById('p3-val').textContent = '$6,500';
+        document.getElementById('p3-ret').textContent = '+ $950/mo retainer';
+        const iv = document.getElementById('inp-val');
+        iv.min = 200; iv.max = 5000; iv.step = 100; iv.value = 1200;
+      }
+      updateCalc();
+    }
+    function updateCalc() {
+      const leads = +document.getElementById('inp-leads').value;
+      const miss = +document.getElementById('inp-miss').value;
+      const val = +document.getElementById('inp-val').value;
+      const sym = cur === 'INR' ? '₹' : '$';
+      const loc = cur === 'INR' ? 'en-IN' : 'en-US';
+      document.getElementById('lbl-leads').textContent = leads;
+      document.getElementById('lbl-miss').textContent = miss + '%';
+      document.getElementById('calc-cur-sym').textContent = sym;
+      document.getElementById('lbl-val').textContent = sym + val.toLocaleString(loc);
+      const monthly = Math.round(leads * (miss / 100) * 0.2 * val);
+      const yearly = monthly * 12;
+      document.getElementById('calc-out').textContent = sym + monthly.toLocaleString(loc);
+      document.getElementById('calc-year').textContent =
+        `Assuming a conservative 20% close rate on recovered leads (${sym}${yearly.toLocaleString(loc)} / year)`;
+    }
+    function openModal(plan) {
+      if (plan) {
+        const sel = document.getElementById('lead-plan');
+        for (const o of sel.options) { if (o.text.includes(plan.split(' ')[0])) { sel.value = o.value; break; } }
+      }
+      document.getElementById('lead-modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('lead-modal').classList.remove('open'); }
+    function submitLead(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('lead-name').value,
+        biz: document.getElementById('lead-biz').value,
+        contact: document.getElementById('lead-contact').value,
+        plan: document.getElementById('lead-plan').value,
+        at: new Date().toISOString()
+      };
+      const prev = JSON.parse(localStorage.getItem('fs_leads') || '[]');
+      prev.push(entry); localStorage.setItem('fs_leads', JSON.stringify(prev));
+      closeModal(); e.target.reset();
+      const t = document.getElementById('toast'); t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+    updateCalc();
+  </script>
+  <script type="module">
+    import { mountAgency3D } from '../../assets/js/hero3d.js';
+    import { enableTilt3D } from '../../assets/js/tilt3d.js';
+    try { mountAgency3D(document.getElementById('hero-3d-canvas')); } catch (e) { console.warn('3D fallback:', e); }
+    enableTilt3D('.tilt-3d');
+  </script>
+</body>
+</html>
